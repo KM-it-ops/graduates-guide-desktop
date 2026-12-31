@@ -84,16 +84,17 @@ You need the words **before** the interview — not another agent chewing throug
 ```bash
 git clone https://github.com/KM-it-ops/graduates-guide-desktop.git
 cd graduates-guide-desktop
-git submodule update --init --recursive
-cd engine && npm install && cd ..
 npm install
-npm run tauri:dev
+npm run preview:browser
 ```
+
+The browser preview opens the sample vault, so Today, Queue, scripts, and follow-ups can be checked without the desktop shell. The desktop app still uses `npm run tauri:dev`.
 
 First launch → **Import vault** → your folder, or `fixtures/sanitized-vault/` for a safe demo.
 
 | Command | Purpose |
 |---------|---------|
+| `npm run preview:browser` | Browser preview of the sample vault |
 | `npm run tauri:dev` | Dev shell |
 | `npm run tauri:build` | Release installer |
 | `npm test` | Vitest |

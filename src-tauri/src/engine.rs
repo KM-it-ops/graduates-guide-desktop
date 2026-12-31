@@ -69,6 +69,10 @@ fn resolve_engine_root() -> PathBuf {
     }
 
     if let Ok(cwd) = std::env::current_dir() {
+        let bundled_api = cwd.join("scripts");
+        if bundled_api.join("graduates-guide-desktop-api.mjs").exists() {
+            return bundled_api;
+        }
         let dev_engine = cwd.join("engine");
         if dev_engine.join("graduates-guide-desktop-api.mjs").exists() {
             return dev_engine;

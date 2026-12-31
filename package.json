@@ -12,6 +12,7 @@
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
     "test": "vitest run",
+    "preview:browser": "vite --host 127.0.0.1",
     "privacy-audit": "node scripts/privacy-audit.mjs",
     "privacy-audit:full": "PRIVACY_AUDIT_README=1 node scripts/privacy-audit.mjs",
     "generate:social-card": "node scripts/generate-social-card-og.mjs",

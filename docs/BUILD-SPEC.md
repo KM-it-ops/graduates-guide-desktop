@@ -112,7 +112,7 @@ Define phases up front. Ship the first phase completely before marketing later p
 | Layer | Choice |
 |---|---|
 | Runtime | Node.js (system `node` / `node.exe`) |
-| API entry | `engine/graduates-guide-desktop-api.mjs` |
+| API entry | `scripts/graduates-guide-desktop-api.mjs` (the copy in `engine/` is used only when the script is absent) |
 | Vault env | `CAREER_OPS_VAULT=/path/to/vault` |
 | Override env | `GG_ENGINE_PATH`, `GG_NODE_PATH` |
 
@@ -313,7 +313,7 @@ Build or bundle a Node CLI that the Rust shell invokes.
 **Invocation:**
 
 ```bash
-CAREER_OPS_VAULT=/path/to/vault node engine/graduates-guide-desktop-api.mjs <command> [args...]
+CAREER_OPS_VAULT=/path/to/vault node scripts/graduates-guide-desktop-api.mjs <command> [args...]
 ```
 
 **Output:** JSON on stdout. Errors on stderr or as `{ "error": "message" }`.

@@ -8,6 +8,7 @@ interface FollowupEntry {
   role: string;
   urgency?: string;
   nextFollowupDate?: string;
+  scriptPath?: string;
 }
 
 export function FollowupsScreen() {
@@ -35,13 +36,19 @@ export function FollowupsScreen() {
           <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             Urgency: {e.urgency || '—'} · Next: {e.nextFollowupDate || '—'}
           </div>
-          <Link
-            to={`/script/${encodeURIComponent(`interview-prep/${e.company.toLowerCase().replace(/\s+/g, '-')}-followup.md`)}`}
-            className="btn btn-sm"
-            style={{ marginTop: 8 }}
-          >
-            Open follow-up script
-          </Link>
+          {e.scriptPath ? (
+            <Link
+              to={`/script/${encodeURIComponent(e.scriptPath)}`}
+              className="btn btn-sm"
+              style={{ marginTop: 8 }}
+            >
+              Open follow-up script
+            </Link>
+          ) : (
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 8 }}>
+              No follow-up script in this vault yet.
+            </p>
+          )}
         </div>
       ))}
     </>

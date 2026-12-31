@@ -54,8 +54,8 @@ export function VaultImportScreen({ onImported }: Props) {
         machine — no cloud, no account.
       </p>
       <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-        Test fixture: your existing <code>career-ops</code> clone with{' '}
-        <code>data/applications.md</code> and <code>interview-prep/</code>.
+        Browser preview opens the sample vault in <code>fixtures/sanitized-vault</code>.
+        In the desktop app, choose your own folder with <code>data/applications.md</code> and <code>interview-prep/</code>.
       </p>
       <div style={{ marginTop: 24, display: 'flex', gap: 12, justifyContent: 'center' }}>
         <button type="button" className="btn btn-primary" onClick={browse} disabled={loading}>
